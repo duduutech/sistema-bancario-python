@@ -1,23 +1,3 @@
-'''
-Entradas
-Entrada de dinheiro para saber qual opcao escolher
-Digitar um numero para escolher uma opcao desejada
-
-Processamento
-Dados na Conta
-Depositar - dinheiro para realizar o deposito, caso contrario não realizar a ação.
-Se realizado a ação com sucesso mostrar no extrato o dinheiro que foi deposito como fator positivo
-Sacar - Se nao tiver dinheiro, nao realizar saque.
-Se tiver dinheiro realizar saque e atualizar no extrato subtraindo o que foi retirado e atualizar quanto sobrou
-Extrato
-Guarda todo o historico de saque e deposito na conta, coforme as açoes acontecçam
-
-Saida
-Deposito == true - aparecer na tela que depositado e atualizar o valor.
-Saque ==
-3 -extrato -- mostrar o extrato atualizado de acordo com a ação feita
-0 - sair -- sair do programa
-'''
 
 conta = {
     "saldo" : 0.0,
@@ -38,7 +18,16 @@ while True:
         print("\nOpção Invalida")
         print("Digite um valor valido")
     elif opcao_escolhida == 1:
-        print("teste deposito")
+        try:
+            entrada_valor = float(input("Digite o valor de deseja depositar: "))
+            if entrada_valor > 0:
+               conta["saldo"] += entrada_valor
+               conta["extrato"].append(("deposito", entrada_valor))
+            else:
+                print("Valor Invalido")
+        except ValueError:
+            print("Digite apenas numeros.")
+
     elif opcao_escolhida == 2:
         print("teste saque")
     elif opcao_escolhida == 3:
