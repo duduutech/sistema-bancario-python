@@ -1,3 +1,16 @@
+def extrato(conta):
+    print(30 * ("="))
+    print("--- EXTRATO ---\n")
+    if len(conta["extrato"]) == 0:
+        print("Nenhuma movimentação realizada.")
+        print(30 * ("="))
+    else:
+        for tipo, valor in conta["extrato"]:
+            print(f"{tipo}: R$ {valor:.2f}")
+    print(f"Saldo atual: R$ {conta['saldo']:.2f}")
+    print(30 * ("="))
+
+
 
 conta = {
     "saldo" : 0.0,
@@ -62,17 +75,7 @@ while True:
 
 
     elif opcao_escolhida == 3:
-
-        print(30 * ("="))
-        print("--- EXTRATO ---\n")
-        if len(conta["extrato"]) == 0:
-            print("Nenhuma movimentação realizada.")
-            print(30 * ("="))
-        else:
-            for tipo, valor in conta["extrato"]:
-                print(f"{tipo}: R$ {valor:.2f}")
-        print(f"Saldo atual: R$ {conta['saldo']:.2f}")
-        print(30 * ("="))
+        extrato(conta)
     else:
         print("Saindo do Aplicativo")
         print(30 * ("="))
