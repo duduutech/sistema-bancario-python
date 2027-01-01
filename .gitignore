@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
+
+# Dados locais de teste
+conta.json
