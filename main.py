@@ -1,10 +1,5 @@
 import functions
-from decimal import Decimal
-
-conta = {
-    "saldo" : Decimal("0.00"),
-    "extrato" : []
-}
+conta = functions.carregar_conta()
 
 while True:
     try:

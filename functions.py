@@ -1,4 +1,31 @@
+import json
 from decimal import Decimal, InvalidOperation
+
+ARQUIVOS_DADOS = "conta.json"
+
+
+def salvar_contas(conta):
+    dados_para_salvar = {
+        "saldo": str(conta["saldo"]),
+        "extrato": [[tipo, str(valor)] for tipo, valor in conta["extrato"]]
+    }
+    with open(ARQUIVOS_DADOS, "w", encoding="utf-8") as arquivo:
+        json.dump(dados_para_salvar, arquivo, indent=4)
+
+
+def carregar_conta():
+    try:
+        with open(ARQUIVOS_DADOS, "r", encoding="utf-8") as arquivo:
+            dados = json.load(arquivo)
+            return {
+                "saldo": Decimal(dados["saldo"]),
+                "extrato": [(tipo, Decimal(valor)) for tipo, valor in dados["extrato"]]
+            }
+    except FileNotFoundError:
+        return {
+            "saldo": Decimal("0.00"),
+            "extrato": []
+        }
 
 def extrato(conta):
     print(30 * ("="))
@@ -28,6 +55,7 @@ def saque(conta):
         else:
             conta["saldo"] -= valor_desejado
             conta["extrato"].append(("saque", valor_desejado))
+            salvar_contas(conta)
             print('Saque realizado com sucesso!')
             print(f"Saldo atual: R$ {conta['saldo']:.2f}")
             print(30 * ("="))
@@ -44,6 +72,7 @@ def deposito(conta):
         if entrada_valor > 0:
             conta["saldo"] += entrada_valor
             conta["extrato"].append(("deposito", entrada_valor))
+            salvar_contas(conta)
             print(f"Valor depositado: {entrada_valor}")
             print(30 * ("="))
             print(f"Saldo atual: R$ {conta['saldo']:.2f}")
