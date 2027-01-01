@@ -1,3 +1,5 @@
+from decimal import Decimal, InvalidOperation
+
 def extrato(conta):
     print(30 * ("="))
     print("--- EXTRATO ---\n")
@@ -15,7 +17,7 @@ def saque(conta):
     try:
         print(30 * ("="))
         print("--- Saque ---\n")
-        valor_desejado = float(input("Digite o valor que deseja sacar: "))
+        valor_desejado = Decimal(input("Digite o valor que deseja sacar: "))
 
         if valor_desejado <= 0:
             print("Digite um valor valido")
@@ -29,7 +31,7 @@ def saque(conta):
             print('Saque realizado com sucesso!')
             print(f"Saldo atual: R$ {conta['saldo']:.2f}")
             print(30 * ("="))
-    except ValueError:
+    except (ValueError, InvalidOperation):
         print("Digite apenas numeros")
         print(30 * ("="))
 
@@ -38,7 +40,7 @@ def deposito(conta):
     try:
         print(30 * ("="))
         print("--- Deposito ---\n")
-        entrada_valor = float(input("Digite o valor de deseja depositar: "))
+        entrada_valor = Decimal(input("Digite o valor de deseja depositar: "))
         if entrada_valor > 0:
             conta["saldo"] += entrada_valor
             conta["extrato"].append(("deposito", entrada_valor))
@@ -51,5 +53,5 @@ def deposito(conta):
 
             print("Valor Invalido")
             print(30 * ("="))
-    except ValueError:
+    except (ValueError, InvalidOperation):
         print("Digite apenas numeros.")

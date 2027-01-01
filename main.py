@@ -1,7 +1,8 @@
 import functions
+from decimal import Decimal
 
 conta = {
-    "saldo" : 0.0,
+    "saldo" : Decimal("0.00"),
     "extrato" : []
 }
 
@@ -31,7 +32,7 @@ while True:
             print("Saindo do Aplicativo")
             print(30 * ("="))
             break
-    except ValueError:
+    except (ValueError):
         print("=" * 30)
         print("Digite apenas numeros")
         print("=" * 30)
