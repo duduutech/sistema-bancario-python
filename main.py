@@ -57,26 +57,33 @@ conta = {
     "extrato" : []
 }
 
+
+
 while True:
-    print("""
-    1 - Deposito
-    2 - Saque
-    3 - Extrato
-    0 - Sair
-    """)
-    opcao_escolhida = int(input("Digite um opção: "))
+    try:
+        print("""
+        1 - Deposito
+        2 - Saque
+        3 - Extrato
+        0 - Sair
+        """)
 
 
-    if opcao_escolhida < 0 or opcao_escolhida > 3 and opcao_escolhida:
-        print("\nOpção Invalida")
-        print("Digite um valor valido")
-    elif opcao_escolhida == 1:
-        deposito(conta)
-    elif opcao_escolhida == 2:
-       saque(conta)
-    elif opcao_escolhida == 3:
-        extrato(conta)
-    else:
-        print("Saindo do Aplicativo")
-        print(30 * ("="))
-        break
+        opcao_escolhida = int(input("Digite um opção: "))
+
+
+        if opcao_escolhida < 0 or opcao_escolhida > 3:
+            print("\nOpção Invalida")
+            print("Digite um valor valido")
+        elif opcao_escolhida == 1:
+            deposito(conta)
+        elif opcao_escolhida == 2:
+           saque(conta)
+        elif opcao_escolhida == 3:
+            extrato(conta)
+        else:
+            print("Saindo do Aplicativo")
+            print(30 * ("="))
+            break
+    except ValueError:
+        print("Digite apenas numeros")
